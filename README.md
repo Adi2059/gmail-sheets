@@ -1,12 +1,52 @@
++----------------+
+|     User       |
++----------------+
+        |
+        | OAuth 2.0 Consent
+        v
++----------------+
+| Google OAuth   |
+| Authorization  |
++----------------+
+        |
+        | Access Token
+        v
++----------------+        Read Emails        +--------------------+
+|   Python App   | -----------------------> |     Gmail API      |
+|   (main.py)    |                          +--------------------+
+        |
+        | Write Rows
+        v
++--------------------+
+| Google Sheets API |
++--------------------+
+        |
+        v
++--------------------+
+| Google Sheet File |
++--------------------+
+
+
+
+
+
+
+
 # Gmail to Google Sheets Automation
 
 ## Project Description
-This project automatically reads unread emails from a Gmail inbox and saves important email data into a Google Sheet using Python.
+This project automates the process of reading emails from Gmail and logging relevant information into a Google Sheet.
+It is built using Python, Gmail API, and Google Sheets API, with OAuth 2.0 authentication.
 
-The script ensures that each email is processed only once by marking it as read after storing it in the sheet.
+The solution is designed to:
 
----
+Securely access Gmail using OAuth
 
+Avoid duplicate email entries
+
+Persist state across multiple runs
+
+Be simple to set up and extend
 ## How It Works
 1. Connects to Gmail using Gmail API
 2. Fetches unread emails from Inbox
@@ -31,7 +71,32 @@ The script ensures that each email is processed only once by marking it as read 
 ```bash
 git clone https://github.com/Adi2059/gmail-sheets.git
 cd gmail-sheets
-python -m venv venv
-venv\Scripts\activate
+
+### Step 2: Create Virtual Environment (Recommended)
+```bash
+
 pip install -r requirements.txt
 
+4️⃣ Google Cloud Setup
+
+Go to Google Cloud Console
+
+Create a new project
+
+Enable:
+
+Gmail API
+
+Google Sheets API
+
+Configure OAuth Consent Screen
+
+Create OAuth Client ID
+
+Download credentials.json
+
+5️⃣ Configure Project
+
+Place credentials.json in the root folder
+
+Update spreadsheet ID and configuration in config.py
